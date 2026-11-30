@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE YOKE — A Film by Nisa Albar</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#121212',
+            elevated: '#171717',
+            alabaster: '#F4F1EA',
+            stone: '#9E988E',
+            oxblood: '#6E1E2A',
+            'oxblood-hover': '#862534',
+            bronze: '#B09872'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          letterSpacing: {
+            widest: '.24em',
+            monumental: '.32em'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 241, 234, 0.14);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6E1E2A;
+    }
+
+    /* Hairline Border Utilities */
+    .border-hairline {
+      border-color: rgba(244, 241, 234, 0.10);
+    }
+    .border-hairline-strong {
+      border-color: rgba(244, 241, 234, 0.18);
+    }
+
+    /* Subtle 35mm Arthouse Grain Texture Overlay */
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 90;
+      animation: grainShift 0.35s steps(2) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-1.5%, 1.5%); }
+      100% { transform: translate(1%, -1%); }
+    }
+
+    /* Soft Edge Vignette */
+    .screen-vignette {
+      position: fixed;
+      inset: 0;
+      box-shadow: inset 0 0 170px rgba(0, 0, 0, 0.88);
+      pointer-events: none;
+      z-index: 89;
+    }
+
+    /* Smooth Section Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slideshow Fade Transition */
+    .slide-fade {
+      transition: opacity 0.55s ease-in-out;
+    }
+
+    /* Print Styles for Press Kit (EPK) */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #epkModal, #epkModal * {
+        visibility: visible;
+      }
+      #epkModal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+      }
+      #epkModalContent {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      #epkModalContent * {
+        color: #111111 !important;
+        border-color: #dddddd !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-alabaster font-sans antialiased selection:bg-oxblood selection:text-alabaster relative min-h-screen overflow-x-hidden">
+
+  <!-- Film Grain & Vignette Overlays -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="screen-vignette" aria-hidden="true"></div>
+
+  <!-- 1. STICKY HEADER & NAVIGATION -->
+  <header class="sticky top-0 left-0 w-full z-40 bg-obsidian/88 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Left: Stacked Serif Logo + Tag -->
+      <a href="#hero" class="flex items-center space-x-3.5 group shrink-0">
+        <div class="font-serif text-lg sm:text-xl leading-[0.95] tracking-[0.26em] font-light text-alabaster group-hover:text-bronze transition-colors">
+          <span class="block">THE</span>
+          <span class="block">YOKE</span>
+        </div>
+        <span class="hidden xl:inline-block font-mono text-[10px] tracking-widest uppercase text-stone border-l border-hairline pl-3.5 leading-tight">
+          A Film by<br>Nisa Albar
+        </span>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7 font-mono text-[10.5px] uppercase tracking-widest text-stone">
+        <a href="#overview" class="hover:text-alabaster transition-colors">Synopsis</a>
+        <a href="#statement" class="hover:text-alabaster transition-colors">Vision</a>
+        <a href="#teaser" class="hover:text-alabaster transition-colors">Teaser</a>
+        <a href="#cast" class="hover:text-alabaster transition-colors">Lead Cast</a>
+        <a href="#stills" class="hover:text-alabaster transition-colors">Stills</a>
+        <a href="#artworks" class="hover:text-alabaster transition-colors">Exhibition</a>
+        <a href="#credits" class="hover:text-alabaster transition-colors">Credits</a>
+      </nav>
+
+      <!-- Right: Soundscape Toggle + EPK Pill Button -->
+      <div class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
+        <!-- Ambient Soundscape Toggle -->
+        <button
+          id="soundscapeBtn"
+          type="button"
+          class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-charcoal hover:bg-elevated border border-hairline text-[10px] font-mono uppercase tracking-wider text-stone hover:text-alabaster transition-all"
+          title="Toggle Ambient Aegean Soundscape"
+        >
+          <span class="relative flex h-2 w-2">
+            <span id="soundPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-oxblood opacity-75 hidden"></span>
+            <span id="soundDot" class="relative inline-flex rounded-full h-2 w-2 bg-stone/50"></span>
+          </span>
+          <span id="soundLabel" class="hidden sm:inline">Sound: Off</span>
+          <span id="soundLabelMobile" class="sm:hidden">Audio</span>
+        </button>
+
+        <!-- Press Kit (EPK) Pill Button -->
+        <button
+          type="button"
+          onclick="openEpkModal()"
+          class="inline-flex items-center space-x-2 px-4 sm:px-5 py-2.5 rounded-full bg-oxblood hover:bg-oxblood-hover text-alabaster font-mono text-[10.5px] uppercase tracking-widest transition-all shadow-lg shadow-oxblood/25 border border-alabaster/10"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Press Kit (EPK)</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          class="lg:hidden p-2 text-alabaster hover:text-bronze focus:outline-none"
+          aria-label="Open Navigation Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileNav" class="hidden lg:hidden bg-charcoal border-b border-hairline px-6 py-5">
+      <div class="flex flex-col space-y-3.5 font-mono text-xs uppercase tracking-widest text-stone">
+        <a href="#overview" onclick="closeMobileNav()" class="hover:text-alabaster py-1">01 / Synopsis &amp; Poster</a>
+        <a href="#statement" onclick="closeMobileNav()" class="hover:text-alabaster py-1">02 / Director's Statement</a>
+        <a href="#teaser" onclick="closeMobileNav()" class="hover:text-alabaster py-1">03 / Official Teaser</a>
+        <a href="#cast" onclick="closeMobileNav()" class="hover:text-alabaster py-1">04 / Lead Cast</a>
+        <a href="#stills" onclick="closeMobileNav()" class="hover:text-alabaster py-1">05 / Curated Film Stills</a>
+        <a href="#artworks" onclick="closeMobileNav()" class="hover:text-alabaster py-1">06 / Featured Artworks</a>
+        <a href="#credits" onclick="closeMobileNav()" class="hover:text-alabaster py-1">07 / Credits</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. MONUMENTAL CENTERED HERO SECTION (No Poster in Hero) -->
+  <section id="hero" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 px-6 overflow-hidden">
+    <!-- Subtle Dark Atmospheric Backdrop ("15min17.jpg") -->
+    <div class="absolute inset-0 -z-10">
+      <img
+        src="15min17.jpg"
+        onerror="this.src='https://placehold.co/1920x1080/0A0A0A/1F1D1B?text=THE+YOKE'"
+        alt="THE YOKE Atmospheric Backdrop"
+        class="w-full h-full object-cover opacity-20 scale-105 filter contrast-125"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/75 to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,_rgba(110,30,42,0.18)_0%,_rgba(10,10,10,0.92)_72%)]"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <!-- Subtle Festival Dossier Pill -->
+      <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-charcoal/80 border border-hairline mb-8 backdrop-blur-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-oxblood"></span>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-bronze">Official Film Portfolio</span>
+      </div>
+
+      <!-- Monumental Display Serif Title -->
+      <h1 class="font-serif text-6xl sm:text-8xl md:text-9xl lg:text-[9.5rem] font-light tracking-[0.22em] text-alabaster uppercase leading-none select-none mb-5">
+        THE YOKE
+      </h1>
+
+      <!-- Director Subtitle -->
+      <p class="font-mono text-xs sm:text-sm tracking-monumental uppercase text-bronze mb-4">
+        DIRECTED BY NISA ALBAR
+      </p>
+
+      <!-- Key Billing Line -->
+      <p class="font-mono text-[11px] sm:text-xs tracking-widest uppercase text-stone mb-10">
+        MÜGE UZUN &nbsp;&bull;&nbsp; TUFAN AVŞAR &nbsp;&bull;&nbsp; WRITTEN BY OĞULCAN KİRAZOĞLU &amp; NISA ALBAR
+      </p>
+
+      <!-- Italic Epigraph -->
+      <blockquote class="max-w-2xl mx-auto mb-12">
+        <p class="font-serif italic text-2xl sm:text-3xl font-light text-alabaster/90 leading-relaxed">
+          “On inner disintegration, artistic confrontation, and the price of liberation.”
+        </p>
+      </blockquote>
+
+      <!-- Clean 2-Column Metadata Grid (NO Aspect Ratio / Format metadata anywhere) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-12 text-left">
+        <div class="bg-charcoal/85 border border-hairline rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+          <span class="block font-mono text-[10px] uppercase tracking-widest text-stone">GENRE</span>
+          <span class="block text-sm sm:text-base font-normal text-alabaster mt-1">Psychological Drama</span>
+        </div>
+        <div class="bg-charcoal/85 border border-hairline rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+          <span class="block font-mono text-[10px] uppercase tracking-widest text-stone">LOCATIONS</span>
+          <span class="block text-sm sm:text-base font-normal text-alabaster mt-1">Istanbul &bull; Ayvalık, Turkiye</span>
+        </div>
+      </div>
+
+      <!-- Dual CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button
+          type="button"
+          onclick="openTeaserModal()"
+          class="px-8 py-3.5 rounded-full bg-oxblood hover:bg-oxblood-hover text-alabaster font-mono text-xs uppercase tracking-widest transition-all inline-flex items-center space-x-2.5 shadow-xl shadow-oxblood/30 border border-alabaster/15"
+        >
+          <span>&#9654; WATCH TEASER</span>
+        </button>
+
+        <a
+          href="#overview"
+          class="px-8 py-3.5 rounded-full bg-charcoal/70 hover:bg-elevated border border-hairline-strong hover:border-bronze text-alabaster font-mono text-xs uppercase tracking-widest transition-all"
+        >
+          POSTER &amp; SYNOPSIS
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTION 01 / OVERVIEW — POSTER & SYNOPSIS (#overview) -->
+  <section id="overview" class="reveal py-24 sm:py-32 px-6 md:px-12 max-w-7xl mx-auto border-t border-hairline">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      
+      <!-- Left: Official Theatrical Poster in 2:3 Museum Container -->
+      <div class="lg:col-span-5">
+        <div
+          onclick="openPosterModal()"
+          class="group relative rounded-2xl overflow-hidden bg-charcoal border border-hairline shadow-2xl cursor-pointer transition-all duration-500 hover:border-bronze/50"
+        >
+          <div class="aspect-[2/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="38725a52.jpeg"
+              onerror="this.src='https://placehold.co/800x1200/121212/B09872?text=THE+YOKE+POSTER'"
+              alt="THE YOKE Official Theatrical Poster"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="px-5 py-4 bg-charcoal border-t border-hairline flex items-center justify-between">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-bronze">Official Theatrical Poster</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-stone group-hover:text-alabaster transition-colors inline-flex items-center space-x-1.5">
+              <span>Enlarge</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Synopsis & Logline -->
+      <div class="lg:col-span-7 space-y-9">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-oxblood">01 / SYNOPSIS</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2 leading-tight">
+            Beneath the Pastoral Silence
+          </h2>
+          <div class="h-px w-24 bg-oxblood/70 mt-5"></div>
+        </div>
+
+        <!-- Logline Callout Box -->
+        <div class="p-7 sm:p-8 rounded-2xl bg-charcoal border border-hairline relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-oxblood"></div>
+          <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze mb-3">LOGLINE</span>
+          <p class="font-serif text-xl sm:text-2xl font-light text-alabaster leading-relaxed">
+            When a painter in crisis retreats to an isolated stone house in Ayvalık to finish an exhibition on the theme of 'yoke,' the unexpected arrival of a former lover forces both into an intimate reckoning between memory, desire, and creative survival.
+          </p>
+        </div>
+
+        <!-- 2-Paragraph Narrative Synopsis -->
+        <div class="space-y-5 text-alabaster/85 font-light text-base sm:text-[17px] leading-relaxed">
+          <p>
+            Stepping away from the clamor of Istanbul’s gallery circuit, a visual artist seeks refuge within the weathered stone walls of an olive-grove sanctuary in Ayvalık. Tasked with completing a sculptural and painterly body of work centered on the ancient agricultural yoke (<em>boyunduruk</em>), she finds her solitude ruptured when a former lover crosses the threshold unannounced—reawakening the seductive gravity and quiet suffocation of an unfinished bond.
+          </p>
+          <p>
+            As Aegean dusk settles over the coastal studio, domestic rituals, half-buried memories, and unspoken resentments tighten around them like timber and forged iron. Forced to confront how devotion can imperceptibly curdle into captivity, both must reckon with the emotional weight they carry—and the price required to step out from beneath another’s shadow into self-authored freedom.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. SECTION 02 / VISION — DIRECTOR'S STATEMENT (#statement) -->
+  <section id="statement" class="reveal py-24 sm:py-32 px-6 md:px-12 bg-charcoal/45 border-t border-hairline">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="font-mono text-xs uppercase tracking-widest text-oxblood">02 / DIRECTOR'S STATEMENT</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2">
+          The Weight We Carry
+        </h2>
+        <div class="h-px w-24 bg-oxblood/70 mx-auto mt-6"></div>
+      </div>
+
+      <div class="bg-charcoal border border-hairline rounded-3xl p-8 sm:p-14 shadow-2xl relative">
+        <blockquote class="font-serif italic text-2xl sm:text-3xl font-light text-alabaster leading-relaxed mb-8 pb-8 border-b border-hairline">
+          “A yoke is carved to bind two living beings to a single furrow—yet in human intimacy, the heaviest timber is the one we consent to carry long after the tether has frayed.”
+        </blockquote>
+
+        <div class="space-y-6 text-alabaster/85 font-light text-base sm:text-[17px] leading-relaxed">
+          <p>
+            <strong class="font-medium text-alabaster">THE YOKE</strong> emerged from a fascination with the fragile threshold where devotion becomes captivity, and where artistic creation turns into an arena of survival. In rural Anatolia, the wooden <em>boyunduruk</em> is both an instrument of shared labor and an emblem of submission. Placing this visceral object inside the intimate space of a contemporary painter allowed me to examine how power, memory, and authorship quietly negotiate beneath the surface of love.
+          </p>
+          <p>
+            Moving between the restless public gaze of Istanbul and the austere, wind-swept stillness of Ayvalık, the film treats visual art and cinema as twin mirrors of inner transformation. Liberation here is never an effortless triumph; it is a tactile, ambiguous reckoning with guilt, desire, and the courage to reclaim one’s own voice.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-7 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-serif text-2xl text-alabaster font-light">Nisa Albar</span>
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze mt-0.5">Director &amp; Co-Writer</span>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-stone">Istanbul &bull; Ayvalık</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECTION 03 / MOVING IMAGE — OFFICIAL TEASER (#teaser) -->
+  <section id="teaser" class="reveal py-24 sm:py-32 px-6 md:px-12 max-w-6xl mx-auto border-t border-hairline">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="font-mono text-xs uppercase tracking-widest text-oxblood">03 / OFFICIAL TEASER</span>
+      <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2">
+        First Glimpse
+      </h2>
+      <div class="h-px w-24 bg-oxblood/70 mx-auto mt-6"></div>
+    </div>
+
+    <!-- Interactive Teaser Preview Stage (Opens Cinema Lightbox with Teaser.mp4) -->
+    <div
+      onclick="openTeaserModal()"
+      role="button"
+      tabindex="0"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTeaserModal();}"
+      aria-label="Play Official Teaser Video"
+      class="group relative w-full aspect-video rounded-3xl overflow-hidden bg-charcoal border border-hairline hover:border-bronze/60 shadow-2xl cursor-pointer transition-all duration-500"
+    >
+      <!-- Preview Poster Image -->
+      <img
+        src="15min17.jpg"
+        onerror="this.src='https://placehold.co/1920x1080/121212/B09872?text=THE+YOKE+TEASER'"
+        alt="THE YOKE Official Teaser Preview"
+        class="w-full h-full object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-1000 ease-out filter contrast-110"
+      />
+
+      <!-- Dark Atmospheric Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/35 to-obsidian/65"></div>
+
+      <!-- Top-Left Metadata Badge (No aspect ratio or resolution labels) -->
+      <div class="absolute top-5 left-5 sm:top-7 sm:left-7 z-20">
+        <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-obsidian/80 backdrop-blur-md border border-hairline font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-alabaster">
+          <span class="w-1.5 h-1.5 rounded-full bg-oxblood animate-pulse"></span>
+          <span>OFFICIAL TEASER &bull; TURKISH W/ ENGLISH SUBTITLES</span>
+        </span>
+      </div>
+
+      <!-- Centered Circular Oxblood Play Button -->
+      <div class="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-oxblood group-hover:bg-oxblood-hover text-alabaster flex items-center justify-center shadow-2xl shadow-oxblood/50 border border-alabaster/20 transform group-hover:scale-110 transition-all duration-300">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <span class="mt-4 font-mono text-[11px] uppercase tracking-widest text-alabaster group-hover:text-bronze transition-colors">
+          Play Official Teaser
+        </span>
+      </div>
+
+      <!-- Bottom Subtle Prompt -->
+      <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-stone">
+        <span>A Film by Nisa Albar</span>
+        <span class="text-alabaster/80 group-hover:text-bronze transition-colors">Click to Launch Cinema Player &rarr;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECTION 04 / LEAD CAST — PRINCIPAL PERFORMERS (#cast) -->
+  <section id="cast" class="reveal py-24 sm:py-32 px-6 md:px-12 bg-charcoal/45 border-t border-hairline">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="font-mono text-xs uppercase tracking-widest text-oxblood">04 / LEAD CAST</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2">
+          Principal Performers
+        </h2>
+        <div class="h-px w-24 bg-oxblood/70 mx-auto mt-6"></div>
+      </div>
+
+      <!-- 2-Column Balanced Portrait Gallery (Strictly zero biographies) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 max-w-4xl mx-auto">
+        
+        <!-- Card 1: Müge Uzun -->
+        <article class="bg-charcoal border border-hairline rounded-3xl overflow-hidden group hover:border-bronze/50 transition-all duration-500 shadow-xl">
+          <div class="aspect-[3/4] w-full overflow-hidden bg-obsidian">
+            <img
+              src="muge-uzun-19356.jpg"
+              onerror="this.src='https://placehold.co/800x1066/121212/F4F1EA?text=M%C3%BCge+Uzun'"
+              alt="Müge Uzun — The Woman"
+              class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-7 text-center border-t border-hairline bg-charcoal">
+            <span class="block font-mono text-[11px] uppercase tracking-widest text-bronze">THE WOMAN</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-light text-alabaster mt-1.5">Müge Uzun</h3>
+          </div>
+        </article>
+
+        <!-- Card 2: Tufan Avşar -->
+        <article class="bg-charcoal border border-hairline rounded-3xl overflow-hidden group hover:border-bronze/50 transition-all duration-500 shadow-xl">
+          <div class="aspect-[3/4] w-full overflow-hidden bg-obsidian">
+            <img
+              src="tufan.jpeg"
+              onerror="this.src='https://placehold.co/800x1066/121212/F4F1EA?text=Tufan+Av%C5%9Far'"
+              alt="Tufan Avşar — The Man"
+              class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-7 text-center border-t border-hairline bg-charcoal">
+            <span class="block font-mono text-[11px] uppercase tracking-widest text-bronze">THE MAN</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-light text-alabaster mt-1.5">Tufan Avşar</h3>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECTION 05 / CINEMATOGRAPHY — RANDOMIZED CAPTIONLESS FILM STILLS SLIDESHOW (#stills) -->
+  <section id="stills" class="reveal py-24 sm:py-32 px-6 md:px-12 max-w-6xl mx-auto border-t border-hairline">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-oxblood">05 / CINEMATOGRAPHY</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2">
+          Curated Film Stills
+        </h2>
+      </div>
+
+      <!-- Interactive Slideshow Controls (Shuffle, Auto-Play/Pause, Counter) -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="stillCounter" class="font-mono text-xs tracking-widest text-bronze px-3.5 py-2 rounded-full bg-charcoal border border-hairline">
+          01 / 10
+        </span>
+
+        <button
+          type="button"
+          onclick="shuffleStills()"
+          class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-charcoal hover:bg-elevated border border-hairline hover:border-bronze text-alabaster font-mono text-[11px] uppercase tracking-wider transition-all"
+        >
+          <svg class="w-3.5 h-3.5 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Shuffle</span>
+        </button>
+
+        <button
+          id="autoPlayBtn"
+          type="button"
+          onclick="toggleAutoPlay()"
+          class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-charcoal hover:bg-elevated border border-hairline hover:border-bronze text-alabaster font-mono text-[11px] uppercase tracking-wider transition-all"
+        >
+          <span id="autoPlayIndicator" class="w-1.5 h-1.5 rounded-full bg-oxblood animate-pulse"></span>
+          <span id="autoPlayLabel">Pause</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Captionless Slideshow Stage -->
+    <div class="relative rounded-3xl overflow-hidden bg-charcoal border border-hairline shadow-2xl group">
+      <div
+        onclick="openStillLightbox(currentSlideIndex)"
+        class="relative w-full aspect-[16/9] bg-obsidian flex items-center justify-center cursor-zoom-in overflow-hidden"
+      >
+        <img
+          id="slideshowImg"
+          src="15min0841.jpg"
+          onerror="this.src='https://placehold.co/1600x900/121212/9E988E?text=THE+YOKE'"
+          alt="THE YOKE Film Still"
+          class="w-full h-full object-cover slide-fade"
+        />
+
+        <!-- Minimal Fullscreen Icon Hint (No text captions) -->
+        <div class="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-obsidian/70 backdrop-blur-md border border-hairline text-alabaster/80 opacity-0 group-hover:opacity-100 transition-opacity">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Previous / Next Navigation Arrows -->
+      <button
+        type="button"
+        onclick="changeSlide(-1)"
+        aria-label="Previous Frame"
+        class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-obsidian/75 hover:bg-oxblood backdrop-blur-md border border-hairline text-alabaster flex items-center justify-center transition-all"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        onclick="changeSlide(1)"
+        aria-label="Next Frame"
+        class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-obsidian/75 hover:bg-oxblood backdrop-blur-md border border-hairline text-alabaster flex items-center justify-center transition-all"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Clickable Captionless Filmstrip Thumbnails -->
+    <div id="filmstripThumbs" class="grid grid-cols-5 sm:grid-cols-10 gap-2.5 mt-4">
+      <!-- Populated dynamically in shuffled order via JS -->
+    </div>
+  </section>
+
+  <!-- 8. SECTION 06 / EXHIBITION — FEATURED ARTWORKS (#artworks) -->
+  <section id="artworks" class="reveal py-24 sm:py-32 px-6 md:px-12 bg-charcoal/45 border-t border-hairline">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-oxblood">06 / EXHIBITION</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2">
+            Featured Artworks
+          </h2>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-stone max-w-md">
+          Sculptural works and paintings featured in the gallery and Ayvalık studio sequences. Click any piece to inspect.
+        </p>
+      </div>
+
+      <!-- 6 Interactive Gallery Cards in a 3-Column Grid (2 Rows of 3) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        
+        <!-- Artwork 1: guc.jpg -->
+        <article
+          onclick="openArtworkLightbox(0)"
+          class="group bg-charcoal border border-hairline hover:border-bronze/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-xl flex flex-col"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="guc.jpg"
+              onerror="this.src='https://placehold.co/800x600/121212/B09872?text=01.+G%C3%BC%C3%A7'"
+              alt="01. Güç (Power) — Ayşen Yıldırım"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-6 border-t border-hairline flex-1 flex flex-col justify-between">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze">AYŞEN YILDIRIM &bull; BOYUNDURUK SERIES</span>
+              <h3 class="font-serif text-2xl font-light text-alabaster mt-1.5">01. Güç <span class="italic text-alabaster/75">(Power)</span></h3>
+            </div>
+            <p class="font-mono text-[11px] text-stone mt-4 pt-3 border-t border-hairline">Sculptural wood &amp; mixed media</p>
+          </div>
+        </article>
+
+        <!-- Artwork 2: boyun-egme.jpg -->
+        <article
+          onclick="openArtworkLightbox(1)"
+          class="group bg-charcoal border border-hairline hover:border-bronze/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-xl flex flex-col"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="boyun-egme.jpg"
+              onerror="this.src='https://placehold.co/800x600/121212/B09872?text=02.+Boyun+E%C4%9Fme'"
+              alt="02. Boyun Eğme (Submission) — Ayşen Yıldırım"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-6 border-t border-hairline flex-1 flex flex-col justify-between">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze">AYŞEN YILDIRIM &bull; BOYUNDURUK SERIES</span>
+              <h3 class="font-serif text-2xl font-light text-alabaster mt-1.5">02. Boyun Eğme <span class="italic text-alabaster/75">(Submission)</span></h3>
+            </div>
+            <p class="font-mono text-[11px] text-stone mt-4 pt-3 border-t border-hairline">Sculptural wood, beadwork &amp; mixed media</p>
+          </div>
+        </article>
+
+        <!-- Artwork 3: durus.jpg -->
+        <article
+          onclick="openArtworkLightbox(2)"
+          class="group bg-charcoal border border-hairline hover:border-bronze/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-xl flex flex-col"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="durus.jpg"
+              onerror="this.src='https://placehold.co/800x600/121212/B09872?text=03.+Duru%C5%9F'"
+              alt="03. Duruş (Stance) — Ayşen Yıldırım"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-6 border-t border-hairline flex-1 flex flex-col justify-between">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze">AYŞEN YILDIRIM &bull; BOYUNDURUK SERIES</span>
+              <h3 class="font-serif text-2xl font-light text-alabaster mt-1.5">03. Duruş <span class="italic text-alabaster/75">(Stance)</span></h3>
+            </div>
+            <p class="font-mono text-[11px] text-stone mt-4 pt-3 border-t border-hairline">Carved timber &amp; forged iron</p>
+          </div>
+        </article>
+
+        <!-- Artwork 4: evrim.jpg -->
+        <article
+          onclick="openArtworkLightbox(3)"
+          class="group bg-charcoal border border-hairline hover:border-bronze/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-xl flex flex-col"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="evrim.jpg"
+              onerror="this.src='https://placehold.co/800x600/121212/B09872?text=04.+Evrim'"
+              alt="04. Evrim (Evolution) — Ayşen Yıldırım"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-6 border-t border-hairline flex-1 flex flex-col justify-between">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze">AYŞEN YILDIRIM &bull; BOYUNDURUK SERIES</span>
+              <h3 class="font-serif text-2xl font-light text-alabaster mt-1.5">04. Evrim <span class="italic text-alabaster/75">(Evolution)</span></h3>
+            </div>
+            <p class="font-mono text-[11px] text-stone mt-4 pt-3 border-t border-hairline">Painted wood &amp; iron hardware</p>
+          </div>
+        </article>
+
+        <!-- Artwork 5: sergi.jpg -->
+        <article
+          onclick="openArtworkLightbox(4)"
+          class="group bg-charcoal border border-hairline hover:border-bronze/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-xl flex flex-col"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="sergi.jpg"
+              onerror="this.src='https://placehold.co/800x600/121212/B09872?text=05.+Sergi'"
+              alt="05. Sergi (Exhibition Installation) — Ayşen Yıldırım"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-6 border-t border-hairline flex-1 flex flex-col justify-between">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze">AYŞEN YILDIRIM &bull; EXHIBITION VIEW</span>
+              <h3 class="font-serif text-2xl font-light text-alabaster mt-1.5">05. Sergi <span class="italic text-alabaster/75">(Exhibition Installation)</span></h3>
+            </div>
+            <p class="font-mono text-[11px] text-stone mt-4 pt-3 border-t border-hairline">Site-specific wall installation</p>
+          </div>
+        </article>
+
+        <!-- Artwork 6: “Nefes” — Burhan Yıldırım.png -->
+        <article
+          onclick="openArtworkLightbox(5)"
+          class="group bg-charcoal border border-hairline hover:border-bronze/60 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 shadow-xl flex flex-col"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="“Nefes” — Burhan Yıldırım.png"
+              onerror="this.src='https://placehold.co/800x600/121212/B09872?text=06.+Nefes'"
+              alt="06. “Nefes” — Burhan Yıldırım"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+          </div>
+          <div class="p-6 border-t border-hairline flex-1 flex flex-col justify-between">
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-bronze">BURHAN YILDIRIM</span>
+              <h3 class="font-serif text-2xl font-light text-alabaster mt-1.5">06. “Nefes”</h3>
+            </div>
+            <p class="font-mono text-[11px] text-stone mt-4 pt-3 border-t border-hairline">Oil on canvas</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SECTION 07 / CREDITS & FOOTER (#credits) -->
+  <section id="credits" class="reveal py-24 sm:py-32 px-6 md:px-12 max-w-5xl mx-auto border-t border-hairline">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="font-mono text-xs uppercase tracking-widest text-oxblood">07 / PRODUCTION DOSSIER</span>
+      <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-alabaster mt-2">
+        Credits &amp; Production
+      </h2>
+      <div class="h-px w-24 bg-oxblood/70 mx-auto mt-6"></div>
+    </div>
+
+    <!-- Clean Structured Credits Table -->
+    <div class="bg-charcoal border border-hairline rounded-3xl overflow-hidden divide-y divide-white/10 shadow-2xl">
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Directed by</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light">Nisa Albar</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Written by</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light">Oğulcan Kirazoğlu &amp; Nisa Albar</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Principal Cast</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light">Müge Uzun, Tufan Avşar</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Director of Photography &amp; Editor</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light">Oğulcan Kirazoğlu</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Featured Artworks</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light text-left sm:text-right">Ayşen Yıldırım (“Boyunduruk” Series), Burhan Yıldırım (“Nefes”)</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Lighting &amp; Set Assistance</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light">Can Güngör</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Filming Locations</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light">Ayvalık (Cunda) &amp; Istanbul, Turkiye</span>
+      </div>
+
+      <div class="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-stone">Special Thanks</span>
+        <span class="font-serif text-xl sm:text-2xl text-alabaster font-light text-left sm:text-right">Ayşen Yıldırım, Burhan Yıldırım, and the local artisans of Ayvalık.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 px-6 md:px-12 border-t border-hairline bg-charcoal/70 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="font-mono text-xs text-stone text-center md:text-left">
+        &copy; 2026 THE YOKE &mdash; A Film by Nisa Albar. All Rights Reserved.
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <button
+          type="button"
+          onclick="openEpkModal()"
+          class="px-5 py-2.5 rounded-full bg-oxblood hover:bg-oxblood-hover text-alabaster font-mono text-[11px] uppercase tracking-widest transition-all border border-alabaster/10"
+        >
+          Open Printable Press Kit (EPK)
+        </button>
+        <a href="#hero" class="font-mono text-xs uppercase tracking-widest text-stone hover:text-alabaster transition-colors">
+          Top &uarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & LIGHTBOXES                                                   -->
+  <!-- ===================================================================== -->
+
+  <!-- A. OFFICIAL TEASER CINEMA LIGHTBOX MODAL (Plays Teaser.mp4) -->
+  <div
+    id="teaserModal"
+    onclick="closeTeaserModal()"
+    class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="w-full max-w-5xl bg-charcoal rounded-3xl border border-hairline-strong overflow-hidden shadow-2xl relative"
+    >
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-charcoal border-b border-hairline flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-bronze">OFFICIAL TEASER &bull; TURKISH W/ ENGLISH SUBTITLES</span>
+          <h3 class="font-serif text-2xl font-light text-alabaster">THE YOKE &mdash; A Film by Nisa Albar</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeTeaserModal()"
+          aria-label="Close Teaser Modal"
+          class="p-2 rounded-full bg-obsidian hover:bg-oxblood text-alabaster border border-hairline transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Native HTML5 Video Player Container -->
+      <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+        <video
+          id="teaserVideoPlayer"
+          src="Teaser.mp4"
+          poster="15min17.jpg"
+          controls
+          playsinline
+          preload="metadata"
+          class="w-full h-full object-contain bg-black focus:outline-none"
+        >
+          Your browser does not support HTML5 video playback.
+        </video>
+
+        <!-- Subtle Loading / Fallback Status Banner -->
+        <div
+          id="videoStatusNotice"
+          class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-obsidian/90 border border-hairline font-mono text-[11px] text-stone text-center pointer-events-none"
+        >
+          Buffering Teaser.mp4...
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-obsidian border-t border-hairline flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-stone">
+        <span>Directed by Nisa Albar &bull; Istanbul &amp; Ayvalık</span>
+        <span>Press Esc or Click Outside to Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. FULL-RESOLUTION POSTER LIGHTBOX MODAL -->
+  <div
+    id="posterModal"
+    onclick="closePosterModal()"
+    class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="max-w-xl w-full bg-charcoal rounded-3xl border border-hairline-strong overflow-hidden relative shadow-2xl"
+    >
+      <button
+        type="button"
+        onclick="closePosterModal()"
+        aria-label="Close Poster Modal"
+        class="absolute top-4 right-4 z-30 p-2 rounded-full bg-obsidian/85 hover:bg-oxblood text-alabaster border border-hairline transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="max-h-[82vh] bg-black flex items-center justify-center overflow-hidden">
+        <img
+          src="38725a52.jpeg"
+          onerror="this.src='https://placehold.co/800x1200/121212/B09872?text=THE+YOKE+POSTER'"
+          alt="THE YOKE Official Theatrical Poster Full Resolution"
+          class="max-h-[82vh] w-auto object-contain"
+        />
+      </div>
+
+      <div class="px-5 py-3.5 bg-charcoal border-t border-hairline flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+        <span class="text-bronze">THE YOKE &mdash; Official Theatrical Poster</span>
+        <span class="text-stone">A Film by Nisa Albar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. CAPTIONLESS FULL-SCREEN FILM STILLS LIGHTBOX MODAL -->
+  <div
+    id="stillLightboxModal"
+    onclick="closeStillLightbox()"
+    class="fixed inset-0 z-50 bg-black/96 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="max-w-6xl w-full bg-charcoal rounded-3xl border border-hairline-strong overflow-hidden relative shadow-2xl"
+    >
+      <button
+        type="button"
+        onclick="closeStillLightbox()"
+        aria-label="Close Still Lightbox"
+        class="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-obsidian/85 hover:bg-oxblood text-alabaster border border-hairline transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="relative w-full aspect-[16/9] bg-black flex items-center justify-center">
+        <img
+          id="stillLightboxImg"
+          src=""
+          alt="THE YOKE Still Frame"
+          class="w-full h-full object-contain"
+        />
+      </div>
+
+      <!-- Strictly Captionless Footer: Numeric Counter & Arrows Only -->
+      <div class="px-6 py-4 bg-charcoal border-t border-hairline flex items-center justify-between">
+        <span id="stillLightboxCounter" class="font-mono text-xs uppercase tracking-widest text-bronze">
+          01 / 10
+        </span>
+        <div class="flex items-center space-x-3">
+          <button
+            type="button"
+            onclick="navigateStillLightbox(-1)"
+            aria-label="Previous Still"
+            class="p-2.5 rounded-full bg-elevated hover:bg-oxblood border border-hairline text-alabaster transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="navigateStillLightbox(1)"
+            aria-label="Next Still"
+            class="p-2.5 rounded-full bg-elevated hover:bg-oxblood border border-hairline text-alabaster transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. FEATURED ARTWORKS LIGHTBOX MODAL -->
+  <div
+    id="artworkModal"
+    onclick="closeArtworkLightbox()"
+    class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="max-w-4xl w-full bg-charcoal rounded-3xl border border-hairline-strong overflow-hidden relative shadow-2xl"
+    >
+      <button
+        type="button"
+        onclick="closeArtworkLightbox()"
+        aria-label="Close Artwork Modal"
+        class="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-obsidian/85 hover:bg-oxblood text-alabaster border border-hairline transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="w-full max-h-[72vh] bg-black flex items-center justify-center overflow-hidden">
+        <img
+          id="artworkModalImg"
+          src=""
+          alt="Selected Artwork"
+          class="max-h-[72vh] w-auto object-contain"
+        />
+      </div>
+
+      <div class="p-6 bg-charcoal border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="artworkModalSubtitle" class="block font-mono text-[10px] uppercase tracking-widest text-bronze">ARTIST</span>
+          <h3 id="artworkModalTitle" class="font-serif text-2xl sm:text-3xl font-light text-alabaster mt-0.5">Artwork Title</h3>
+          <p id="artworkModalMedium" class="font-mono text-xs text-stone mt-1">Medium</p>
+        </div>
+        <div class="flex items-center space-x-3 shrink-0">
+          <button
+            type="button"
+            onclick="navigateArtwork(-1)"
+            aria-label="Previous Artwork"
+            class="p-2.5 rounded-full bg-elevated hover:bg-oxblood border border-hairline text-alabaster transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="navigateArtwork(1)"
+            aria-label="Next Artwork"
+            class="p-2.5 rounded-full bg-elevated hover:bg-oxblood border border-hairline text-alabaster transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. PRINT-READY ELECTRONIC PRESS KIT (EPK) MODAL -->
+  <div
+    id="epkModal"
+    onclick="closeEpkModal()"
+    class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 overflow-y-auto"
+  >
+    <div
+      id="epkModalContent"
+      onclick="event.stopPropagation()"
+      class="bg-charcoal border border-hairline-strong max-w-4xl w-full rounded-3xl p-6 sm:p-10 my-8 max-h-[90vh] overflow-y-auto relative shadow-2xl"
+    >
+      <button
+        type="button"
+        onclick="closeEpkModal()"
+        aria-label="Close Press Kit"
+        class="no-print absolute top-6 right-6 p-2 rounded-full bg-obsidian hover:bg-oxblood text-alabaster border border-hairline transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="border-b border-hairline pb-6 mb-8">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-bronze">ELECTRONIC PRESS KIT (EPK)</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light text-alabaster mt-1">THE YOKE</h2>
+        <p class="font-mono text-xs uppercase tracking-widest text-stone mt-2">
+          A Film by Nisa Albar &bull; Psychological Drama &bull; Istanbul &amp; Ayvalık, Turkiye
+        </p>
+      </div>
+
+      <div class="space-y-8 text-alabaster/85 font-light text-sm sm:text-base leading-relaxed">
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-bronze mb-2">LOGLINE</h4>
+          <p class="font-serif text-xl text-alabaster leading-relaxed">
+            When a painter in crisis retreats to an isolated stone house in Ayvalık to finish an exhibition on the theme of 'yoke,' the unexpected arrival of a former lover forces both into an intimate reckoning between memory, desire, and creative survival.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-bronze mb-2">SYNOPSIS</h4>
+          <p class="mb-3">
+            Stepping away from the clamor of Istanbul’s gallery circuit, a visual artist seeks refuge within the weathered stone walls of an olive-grove sanctuary in Ayvalık. Tasked with completing a sculptural and painterly body of work centered on the ancient agricultural yoke (<em>boyunduruk</em>), she finds her solitude ruptured when a former lover crosses the threshold unannounced—reawakening the seductive gravity and quiet suffocation of an unfinished bond.
+          </p>
+          <p>
+            As Aegean dusk settles over the coastal studio, domestic rituals, half-buried memories, and unspoken resentments tighten around them like timber and forged iron. Forced to confront how devotion can imperceptibly curdle into captivity, both must reckon with the emotional weight they carry—and the price required to step out from beneath another’s shadow into self-authored freedom.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-elevated border border-hairline">
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-bronze mb-2">DIRECTOR'S STATEMENT &mdash; NISA ALBAR</h4>
+          <p class="font-serif italic text-lg text-alabaster leading-relaxed">
+            “A yoke is carved to bind two living beings to a single furrow—yet in human intimacy, the heaviest timber is the one we consent to carry long after the tether has frayed. Moving between the restless public gaze of Istanbul and the austere, wind-swept stillness of Ayvalık, THE YOKE treats visual art and cinema as twin mirrors of inner transformation.”
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-bronze mb-3">CREDITS &amp; PRODUCTION</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+            <div><span class="text-stone">Directed by:</span> Nisa Albar</div>
+            <div><span class="text-stone">Written by:</span> Oğulcan Kirazoğlu &amp; Nisa Albar</div>
+            <div><span class="text-stone">Principal Cast:</span> Müge Uzun, Tufan Avşar</div>
+            <div><span class="text-stone">DOP &amp; Editor:</span> Oğulcan Kirazoğlu</div>
+            <div><span class="text-stone">Lighting &amp; Set:</span> Can Güngör</div>
+            <div><span class="text-stone">Locations:</span> Ayvalık (Cunda) &amp; Istanbul, Turkiye</div>
+            <div class="sm:col-span-2"><span class="text-stone">Featured Artworks:</span> Ayşen Yıldırım (“Boyunduruk” Series), Burhan Yıldırım (“Nefes”)</div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span class="font-mono text-[11px] text-stone">&copy; 2026 THE YOKE &mdash; A Film by Nisa Albar.</span>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="no-print px-6 py-2.5 rounded-full bg-oxblood hover:bg-oxblood-hover text-alabaster font-mono text-xs uppercase tracking-widest transition-all"
+          >
+            Print / Save as PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: SLIDESHOW, TEASER VIDEO PLAYER, LIGHTBOXES & AUDIO        -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Scroll Reveal Observer
+    document.addEventListener('DOMContentLoaded', () => {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach((section) => revealObserver.observe(section));
+    });
+
+    // 2. Mobile Navigation Toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.add('hidden');
+    }
+
+    // 3. Official Teaser Cinema Lightbox Modal (Teaser.mp4)
+    const teaserModal = document.getElementById('teaserModal');
+    const teaserVideoPlayer = document.getElementById('teaserVideoPlayer');
+    const videoStatusNotice = document.getElementById('videoStatusNotice');
+
+    teaserVideoPlayer.addEventListener('waiting', () => {
+      videoStatusNotice.textContent = 'Buffering Teaser.mp4...';
+      videoStatusNotice.classList.remove('hidden');
+    });
+
+    teaserVideoPlayer.addEventListener('playing', () => {
+      videoStatusNotice.classList.add('hidden');
+    });
+
+    teaserVideoPlayer.addEventListener('error', () => {
+      videoStatusNotice.textContent = 'Ensure Teaser.mp4 is uploaded in the same root folder as index.html.';
+      videoStatusNotice.classList.remove('hidden');
+    });
+
+    function openTeaserModal() {
+      teaserModal.classList.remove('hidden');
+      teaserModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      // Auto-play Teaser.mp4 cleanly when modal opens
+      teaserVideoPlayer.currentTime = 0;
+      const playPromise = teaserVideoPlayer.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // If browser blocks unmuted autoplay, controls remain visible for immediate user tap
+        });
+      }
+    }
+
+    function closeTeaserModal() {
+      teaserVideoPlayer.pause();
+      teaserVideoPlayer.currentTime = 0;
+      videoStatusNotice.classList.add('hidden');
+      teaserModal.classList.add('hidden');
+      teaserModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 4. Poster Lightbox Modal
+    function openPosterModal() {
+      const modal = document.getElementById('posterModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePosterModal() {
+      const modal = document.getElementById('posterModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 5. Randomized Captionless 10-Frame Film Stills Slideshow
+    const rawStills = [
+      '15min0841.jpg',
+      '15min17.jpg',
+      '15min26.jpg',
+      '15min00.jpg',
+      '15min018.jpg',
+      '15min196.jpg',
+      '15min63.jpg',
+      '15min25.jpg',
+      '15min132.jpg',
+      '15min552.jpg'
+    ];
+
+    let shuffledStills = [...rawStills];
+    let currentSlideIndex = 0;
+    let isAutoPlaying = true;
+    let autoPlayInterval = null;
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatSlideCounter(index, total) {
+      const currentStr = String(index + 1).padStart(2, '0');
+      const totalStr = String(total).padStart(2, '0');
+      return `${currentStr} / ${totalStr}`;
+    }
+
+    function renderFilmstripThumbnails() {
+      const container = document.getElementById('filmstripThumbs');
+      container.innerHTML = '';
+
+      shuffledStills.forEach((src, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Frame ${idx + 1}`);
+        btn.onclick = () => goToSlide(idx);
+        btn.className = `relative aspect-[16/10] rounded-lg overflow-hidden border transition-all duration-300 focus:outline-none ${
+          idx === currentSlideIndex
+            ? 'border-oxblood ring-1 ring-oxblood opacity-100 scale-[1.03]'
+            : 'border-hairline opacity-45 hover:opacity-85'
+        }`;
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.onerror = function () {
+          this.src = 'https://placehold.co/320x200/121212/9E988E?text=' + String(idx + 1).padStart(2, '0');
+        };
+        img.className = 'w-full h-full object-cover';
+
+        btn.appendChild(img);
+        container.appendChild(btn);
+      });
+    }
+
+    function updateSlideshowDisplay() {
+      const imgEl = document.getElementById('slideshowImg');
+      const counterEl = document.getElementById('stillCounter');
+      const src = shuffledStills[currentSlideIndex];
+
+      imgEl.style.opacity = '0.35';
+      setTimeout(() => {
+        imgEl.src = src;
+        imgEl.style.opacity = '1';
+      }, 140);
+
+      counterEl.textContent = formatSlideCounter(currentSlideIndex, shuffledStills.length);
+      renderFilmstripThumbnails();
+
+      // Sync lightbox image if open
+      const lightboxModal = document.getElementById('stillLightboxModal');
+      if (!lightboxModal.classList.contains('hidden')) {
+        document.getElementById('stillLightboxImg').src = src;
+        document.getElementById('stillLightboxCounter').textContent = formatSlideCounter(currentSlideIndex, shuffledStills.length);
+      }
+    }
+
+    function changeSlide(step) {
+      currentSlideIndex = (currentSlideIndex + step + shuffledStills.length) % shuffledStills.length;
+      updateSlideshowDisplay();
+      if (isAutoPlaying) resetAutoPlayTimer();
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      updateSlideshowDisplay();
+      if (isAutoPlaying) resetAutoPlayTimer();
+    }
+
+    function shuffleStills() {
+      shuffledStills = fisherYatesShuffle(rawStills);
+      currentSlideIndex = 0;
+      updateSlideshowDisplay();
+      if (isAutoPlaying) resetAutoPlayTimer();
+    }
+
+    function startAutoPlayTimer() {
+      stopAutoPlayTimer();
+      autoPlayInterval = setInterval(() => {
+        currentSlideIndex = (currentSlideIndex + 1) % shuffledStills.length;
+        updateSlideshowDisplay();
+      }, 4500);
+    }
+
+    function stopAutoPlayTimer() {
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = null;
+      }
+    }
+
+    function resetAutoPlayTimer() {
+      if (isAutoPlaying) {
+        startAutoPlayTimer();
+      }
+    }
+
+    function toggleAutoPlay() {
+      const label = document.getElementById('autoPlayLabel');
+      const indicator = document.getElementById('autoPlayIndicator');
+      isAutoPlaying = !isAutoPlaying;
+
+      if (isAutoPlaying) {
+        label.textContent = 'Pause';
+        indicator.classList.remove('bg-stone/50');
+        indicator.classList.add('bg-oxblood', 'animate-pulse');
+        startAutoPlayTimer();
+      } else {
+        label.textContent = 'Auto-Play';
+        indicator.classList.remove('bg-oxblood', 'animate-pulse');
+        indicator.classList.add('bg-stone/50');
+        stopAutoPlayTimer();
+      }
+    }
+
+    // Initialize randomized slideshow on load
+    document.addEventListener('DOMContentLoaded', () => {
+      shuffledStills = fisherYatesShuffle(rawStills);
+      currentSlideIndex = 0;
+      updateSlideshowDisplay();
+      startAutoPlayTimer();
+    });
+
+    // Captionless Full-Screen Still Lightbox
+    function openStillLightbox(index) {
+      currentSlideIndex = index;
+      const modal = document.getElementById('stillLightboxModal');
+      document.getElementById('stillLightboxImg').src = shuffledStills[currentSlideIndex];
+      document.getElementById('stillLightboxCounter').textContent = formatSlideCounter(currentSlideIndex, shuffledStills.length);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      stopAutoPlayTimer();
+    }
+
+    function closeStillLightbox() {
+      const modal = document.getElementById('stillLightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (isAutoPlaying) startAutoPlayTimer();
+    }
+
+    function navigateStillLightbox(step) {
+      currentSlideIndex = (currentSlideIndex + step + shuffledStills.length) % shuffledStills.length;
+      updateSlideshowDisplay();
+    }
+
+    // 6. Featured Artworks Lightbox Modal
+    const artworksData = [
+      {
+        src: 'guc.jpg',
+        title: '01. Güç (Power)',
+        subtitle: 'AYŞEN YILDIRIM • BOYUNDURUK SERIES',
+        medium: 'Sculptural wood & mixed media'
+      },
+      {
+        src: 'boyun-egme.jpg',
+        title: '02. Boyun Eğme (Submission)',
+        subtitle: 'AYŞEN YILDIRIM • BOYUNDURUK SERIES',
+        medium: 'Sculptural wood, beadwork & mixed media'
+      },
+      {
+        src: 'durus.jpg',
+        title: '03. Duruş (Stance)',
+        subtitle: 'AYŞEN YILDIRIM • BOYUNDURUK SERIES',
+        medium: 'Carved timber & forged iron'
+      },
+      {
+        src: 'evrim.jpg',
+        title: '04. Evrim (Evolution)',
+        subtitle: 'AYŞEN YILDIRIM • BOYUNDURUK SERIES',
+        medium: 'Painted wood & iron hardware'
+      },
+      {
+        src: 'sergi.jpg',
+        title: '05. Sergi (Exhibition Installation)',
+        subtitle: 'AYŞEN YILDIRIM • EXHIBITION VIEW',
+        medium: 'Site-specific wall installation'
+      },
+      {
+        src: '“Nefes” — Burhan Yıldırım.png',
+        title: '06. “Nefes”',
+        subtitle: 'BURHAN YILDIRIM',
+        medium: 'Oil on canvas'
+      }
+    ];
+
+    let currentArtworkIndex = 0;
+
+    function openArtworkLightbox(index) {
+      currentArtworkIndex = index;
+      updateArtworkLightbox();
+      const modal = document.getElementById('artworkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArtworkLightbox() {
+      const modal = document.getElementById('artworkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function navigateArtwork(step) {
+      currentArtworkIndex = (currentArtworkIndex + step + artworksData.length) % artworksData.length;
+      updateArtworkLightbox();
+    }
+
+    function updateArtworkLightbox() {
+      const item = artworksData[currentArtworkIndex];
+      document.getElementById('artworkModalImg').src = item.src;
+      document.getElementById('artworkModalSubtitle').textContent = item.subtitle;
+      document.getElementById('artworkModalTitle').textContent = item.title;
+      document.getElementById('artworkModalMedium').textContent = item.medium;
+    }
+
+    // 7. Press Kit (EPK) Modal
+    function openEpkModal() {
+      const modal = document.getElementById('epkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEpkModal() {
+      const modal = document.getElementById('epkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 8. Global Keyboard Navigation (Escape & Arrows)
+    document.addEventListener('keydown', (e) => {
+      const stillModalOpen = !document.getElementById('stillLightboxModal').classList.contains('hidden');
+      const artworkModalOpen = !document.getElementById('artworkModal').classList.contains('hidden');
+      const teaserModalOpen = !teaserModal.classList.contains('hidden');
+      const posterModalOpen = !document.getElementById('posterModal').classList.contains('hidden');
+      const epkModalOpen = !document.getElementById('epkModal').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (teaserModalOpen) closeTeaserModal();
+        if (posterModalOpen) closePosterModal();
+        if (stillModalOpen) closeStillLightbox();
+        if (artworkModalOpen) closeArtworkLightbox();
+        if (epkModalOpen) closeEpkModal();
+      } else if (stillModalOpen) {
+        if (e.key === 'ArrowRight') navigateStillLightbox(1);
+        if (e.key === 'ArrowLeft') navigateStillLightbox(-1);
+      } else if (artworkModalOpen) {
+        if (e.key === 'ArrowRight') navigateArtwork(1);
+        if (e.key === 'ArrowLeft') navigateArtwork(-1);
+      } else if (!teaserModalOpen && !posterModalOpen && !epkModalOpen) {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+      }
+    });
+
+    // 9. Web Audio API Ambient Aegean Coastal Wind & Low Bowed Drone (Default OFF)
+    let audioCtx = null;
+    let isSoundOn = false;
+    let masterGain = null;
+
+    const soundscapeBtn = document.getElementById('soundscapeBtn');
+    const soundPing = document.getElementById('soundPing');
+    const soundDot = document.getElementById('soundDot');
+    const soundLabel = document.getElementById('soundLabel');
+    const soundLabelMobile = document.getElementById('soundLabelMobile');
+
+    function setupAmbientSoundscape() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Low harmonic cello/bowed drone
+        const drone1 = audioCtx.createOscillator();
+        drone1.type = 'sine';
+        drone1.frequency.setValueAtTime(65.41, audioCtx.currentTime); // C2
+
+        const drone2 = audioCtx.createOscillator();
+        drone2.type = 'triangle';
+        drone2.frequency.setValueAtTime(98.00, audioCtx.currentTime); // G2
+
+        const droneFilter = audioCtx.createBiquadFilter();
+        droneFilter.type = 'lowpass';
+        droneFilter.frequency.setValueAtTime(160, audioCtx.currentTime);
+
+        const droneGain = audioCtx.createGain();
+        droneGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+
+        drone1.connect(droneGain);
+        drone2.connect(droneGain);
+        droneGain.connect(droneFilter);
+        droneFilter.connect(masterGain);
+
+        // Gentle Aegean coastal wind noise
+        const bufferSize = audioCtx.sampleRate * 3;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const windFilter = audioCtx.createBiquadFilter();
+        windFilter.type = 'bandpass';
+        windFilter.frequency.setValueAtTime(320, audioCtx.currentTime);
+        windFilter.Q.setValueAtTime(2.5, audioCtx.currentTime);
+
+        const windGain = audioCtx.createGain();
+        windGain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+
+        whiteNoise.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(masterGain);
+
+        drone1.start();
+        drone2.start();
+        whiteNoise.start();
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    soundscapeBtn.addEventListener('click', () => {
+      try {
+        if (!isSoundOn) {
+          setupAmbientSoundscape();
+          masterGain.gain.setTargetAtTime(0.18, audioCtx.currentTime, 1.1);
+          isSoundOn = true;
+          soundPing.classList.remove('hidden');
+          soundDot.classList.remove('bg-stone/50');
+          soundDot.classList.add('bg-oxblood');
+          soundLabel.textContent = 'Sound: On';
+          soundLabelMobile.textContent = 'On';
+        } else {
+          if (masterGain && audioCtx) {
+            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.7);
+          }
+          isSoundOn = false;
+          soundPing.classList.add('hidden');
+          soundDot.classList.remove('bg-oxblood');
+          soundDot.classList.add('bg-stone/50');
+          soundLabel.textContent = 'Sound: Off';
+          soundLabelMobile.textContent = 'Audio';
+        }
+      } catch (err) {
+        console.error('Ambient soundscape error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
